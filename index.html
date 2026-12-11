@@ -1,8 +1,516 @@
-<html>
-    <head>
-        <title>Portfolio</title>
-    </head>
-    <body>
-        <p>Mika Sørensen, Portfolio W.I.P.</p>
-    </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio and CV for Mika Sørensen, computer science graduate and programmer.">
+  <title>Mika Sørensen :: Programmer</title>
+  <style>
+    :root {
+      --navy: #000080;
+      --blue: #084d9a;
+      --cyan: #00ffff;
+      --yellow: #ffff66;
+      --paper: #d8dfef;
+      --white: #ffffff;
+      --black: #111111;
+      --green: #1a7f37;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--black);
+      font-family: "MS Sans Serif", "Trebuchet MS", Arial, sans-serif;
+      background-color: #a8b5c8;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    a {
+      color: #0000cc;
+    }
+
+    a:visited {
+      color: #551a8b;
+    }
+
+    a:hover {
+      color: #cc0000;
+    }
+
+    .page {
+      width: min(960px, calc(100% - 24px));
+      margin: 16px auto;
+      border: 3px solid var(--white);
+      outline: 2px solid var(--navy);
+      background: var(--paper);
+      box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.28);
+    }
+
+    .masthead {
+      min-height: 118px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 18px 24px;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 88% 28%, rgba(255, 255, 255, 0.75) 0 2px, transparent 3px),
+        linear-gradient(135deg, #001f70 0%, #005bb5 55%, #16a8bd 100%);
+      border-bottom: 3px solid var(--navy);
+    }
+
+    .masthead h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(30px, 6vw, 52px);
+      line-height: 1;
+      letter-spacing: -2px;
+      text-shadow: 3px 3px 0 #00184d;
+    }
+
+    .masthead h1 span {
+      display: block;
+      margin-top: 8px;
+      font-family: "Courier New", monospace;
+      font-size: 15px;
+      letter-spacing: 3px;
+      text-shadow: none;
+    }
+
+    nav {
+      border-top: 1px solid #8fc4ff;
+      border-bottom: 2px solid #000000;
+      background: linear-gradient(#f8fbff 0, #bfc8d8 100%);
+      padding: 5px;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    nav a {
+      display: block;
+      padding: 7px 12px;
+      color: #111;
+      border: 2px outset #f5f7fb;
+      background: #d5dbe7;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    nav a:visited {
+      color: #111;
+    }
+
+    nav a:hover {
+      color: #111;
+      border-style: inset;
+      background: #bec7d5;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+    }
+
+    aside {
+      padding: 14px;
+      border-right: 2px groove #f7f9ff;
+      background: #c2cbe0;
+    }
+
+    main {
+      min-width: 0;
+      padding: 14px 16px 20px;
+      background: #eef3fb;
+    }
+
+    .panel {
+      margin-bottom: 14px;
+      border: 2px solid #7f8ba3;
+      background: var(--white);
+    }
+
+    .panel-title {
+      margin: 0;
+      padding: 5px 8px;
+      color: var(--white);
+      border: 1px solid #002d69;
+      background: linear-gradient(90deg, #0758a8, #45b0d3);
+      font-family: "Courier New", monospace;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    .panel-body {
+      padding: 10px;
+      font-size: 14px;
+    }
+
+    .quick-facts {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .quick-facts li {
+      margin: 0 0 8px;
+      padding-bottom: 7px;
+      border-bottom: 1px dotted #7f8ba3;
+    }
+
+    .quick-facts strong {
+      display: block;
+      color: #0758a8;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .github-button {
+      display: block;
+      margin-top: 8px;
+      padding: 9px 6px;
+      color: #111;
+      border: 3px outset #ffffff;
+      background: #d8d8d8;
+      font-family: "Courier New", monospace;
+      font-weight: bold;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .github-button:visited {
+      color: #111;
+    }
+
+    .github-button:hover {
+      color: #111;
+      border-style: inset;
+      background: #bcbcbc;
+    }
+
+    section {
+      scroll-margin-top: 12px;
+    }
+
+    section h2 {
+      margin: 0 0 10px;
+      padding: 6px 8px;
+      color: var(--navy);
+      border: 1px solid #8997b2;
+      border-left: 7px solid #0758a8;
+      background: #dfe7f5;
+      font-family: "Courier New", monospace;
+      font-size: 18px;
+    }
+
+    section h2::before {
+      content: ">";
+      margin-right: 7px;
+      color: #cc0000;
+    }
+
+    .intro {
+      margin: 0 0 14px;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .education-entry {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border: 1px solid #a8b3c7;
+      background: #f7f9fe;
+    }
+
+    .education-entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .education-entry h3 {
+      margin: 0 0 4px;
+      color: #003c85;
+      font-size: 16px;
+    }
+
+    .education-entry p {
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .skill-box {
+      min-height: 52px;
+      padding: 8px;
+      border: 2px inset #ffffff;
+      background: #dfe7f5;
+      text-align: center;
+    }
+
+    .skill-box strong {
+      display: block;
+      margin-bottom: 5px;
+      color: #003c85;
+      font-family: "Courier New", monospace;
+      font-size: 13px;
+    }
+
+    .skill-box span {
+      font-size: 12px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .project-card {
+      padding: 10px;
+      border: 2px outset #ffffff;
+      background: #f7f9fe;
+    }
+
+    .project-card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+    }
+
+    .project-card p {
+      margin: 0 0 8px;
+      color: #333;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .project-card a {
+      font-family: "Courier New", monospace;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .terminal {
+      margin: 0;
+      padding: 12px;
+      color: #85ff85;
+      border: 3px inset #8d99af;
+      background: #10151c;
+      font-family: "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 13px;
+      margin-left: 3px;
+      vertical-align: -2px;
+      background: #85ff85;
+      animation: blink 1s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    footer {
+      padding: 9px 12px;
+      color: #222;
+      border-top: 2px solid #9aa5b7;
+      background: #cbd3e1;
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      .page {
+        width: calc(100% - 12px);
+        margin: 6px auto;
+      }
+
+      .masthead {
+        align-items: flex-start;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        border-right: 0;
+        border-bottom: 2px groove #f7f9ff;
+      }
+
+      .quick-facts {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      .quick-facts li {
+        margin: 0;
+        border: 1px dotted #7f8ba3;
+        padding: 6px;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 460px) {
+      .masthead {
+        display: block;
+        padding: 14px;
+      }
+
+      nav ul {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      nav a {
+        text-align: center;
+      }
+
+      .quick-facts,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <h1>Mika Sørensen <span>PROGRAMMER / COMPUTER SCIENCE</span></h1>
+    </header>
+
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#profile">Profile</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+      </ul>
+    </nav>
+
+    <div class="layout">
+      <aside>
+        <div class="panel">
+          <h2 class="panel-title">USER INFO</h2>
+          <div class="panel-body">
+            <ul class="quick-facts">
+              <li><strong>Name</strong>Mika Sørensen</li>
+              <li><strong>Born</strong>11 September 2006</li>
+              <li><strong>Field</strong>Computer Science</li>
+              <li><strong>Location</strong>Denmark</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title">LINKS</h2>
+          <div class="panel-body">
+            <a class="github-button" href="https://github.com/MikaSorensen" target="_blank" rel="noopener noreferrer">
+              [ GitHub ]
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <main>
+        <section id="profile">
+          <h2>Profile</h2>
+          <p class="intro">
+            Programmer and computer science graduate with experience across systems,
+            desktop applications, web development, databases, and object-oriented languages.
+            Comfortable moving between IntelliJ IDEA, Visual Studio Code, and Visual Studio
+            to build practical, reliable software.
+          </p>
+        </section>
+
+        <section id="education">
+          <h2>Education</h2>
+          <article class="education-entry">
+            <h3>AP Graduate in Computer Science</h3>
+            <p>Academy Profession degree in Computer Science.</p>
+          </article>
+          <article class="education-entry">
+            <h3>Higher Technical Highschool — Programming B</h3>
+            <p>Three-year technical upper-secondary education with a programming specialization.</p>
+          </article>
+        </section>
+
+        <section id="skills">
+          <h2>Technical Skills</h2>
+          <div class="skills-grid">
+            <div class="skill-box"><strong>Languages</strong><span>Java · C# · C++ · C · JavaScript · Python</span></div>
+            <div class="skill-box"><strong>Web</strong><span>HTML · CSS · JavaScript</span></div>
+            <div class="skill-box"><strong>Runtime</strong><span>Node.js · Electron</span></div>
+            <div class="skill-box"><strong>Databases</strong><span>SQL · SQL Server Management Studio</span></div>
+            <div class="skill-box"><strong>IDE / Editors</strong><span>IntelliJ IDEA · VS Code · Visual Studio</span></div>
+            <div class="skill-box"><strong>Version Control</strong><span>Git · GitHub</span></div>
+          </div>
+        </section>
+
+        <section id="projects">
+          <h2>Projects</h2>
+          <div class="project-grid">
+            <article class="project-card">
+              <h3>Source Code Repository</h3>
+              <p>Explore my GitHub profile for applications, experiments, coursework, and ongoing development projects.</p>
+              <a href="https://github.com/MikaSorensen" target="_blank" rel="noopener noreferrer">github.com/MikaSorensen &gt;&gt;</a>
+            </article>
+            <article class="project-card">
+              <h3>More Projects</h3>
+              <p>Selected projects can be added here as this portfolio develops.</p>
+              <a href="https://github.com/MikaSorensen?tab=repositories" target="_blank" rel="noopener noreferrer">View repositories &gt;&gt;</a>
+            </article>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <footer>
+      © <span id="year"></span> Mika Sørensen · Built with HTML + CSS
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
 </html>
