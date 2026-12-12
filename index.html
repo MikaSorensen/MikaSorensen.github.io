@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Portfolio and CV for Mika Sørensen, computer science graduate and programmer.">
-  <title>Mika Sørensen :: Programmer</title>
+  <title>Mika Sørensen :: Programmer Profile</title>
   <style>
     :root {
       --navy: #000080;
@@ -32,9 +32,10 @@
       font-family: "MS Sans Serif", "Trebuchet MS", Arial, sans-serif;
       background-color: #a8b5c8;
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.16) 1px, transparent 1px);
-      background-size: 24px 24px;
+        radial-gradient(circle, rgba(255, 255, 255, 0.38) 1px, transparent 1px),
+        linear-gradient(45deg, rgba(0, 0, 128, 0.08) 25%, transparent 25%, transparent 75%, rgba(0, 0, 128, 0.08) 75%);
+      background-position: 0 0, 0 0;
+      background-size: 8px 8px, 16px 16px;
     }
 
     a {
@@ -58,6 +59,19 @@
       box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.28);
     }
 
+    .page::before {
+      content: "Mika Sørensen :: Programmer Profile";
+      display: block;
+      height: 18px;
+      padding: 2px 6px;
+      color: white;
+      background: linear-gradient(90deg, #000080, #1084d0);
+      border-bottom: 2px solid #111;
+      font-family: "MS Sans Serif", Tahoma, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
     .masthead {
       min-height: 118px;
       display: flex;
@@ -67,9 +81,10 @@
       padding: 18px 24px;
       color: var(--white);
       background:
-        radial-gradient(circle at 88% 28%, rgba(255, 255, 255, 0.75) 0 2px, transparent 3px),
+        repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 255, 255, 0.08) 3px 4px),
         linear-gradient(135deg, #001f70 0%, #005bb5 55%, #16a8bd 100%);
       border-bottom: 3px solid var(--navy);
+      text-shadow: 2px 2px 0 #00184d;
     }
 
     .masthead h1 {
@@ -110,11 +125,12 @@
       display: block;
       padding: 7px 12px;
       color: #111;
-      border: 2px outset #f5f7fb;
+      border: 3px outset #f5f7fb;
       background: #d5dbe7;
       text-decoration: none;
       font-size: 14px;
       font-weight: bold;
+      box-shadow: 1px 1px 0 #737b8a;
     }
 
     nav a:visited {
@@ -136,6 +152,8 @@
       padding: 14px;
       border-right: 2px groove #f7f9ff;
       background: #c2cbe0;
+      background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.24) 1px, transparent 1px);
+      background-size: 4px 100%;
     }
 
     main {
@@ -146,8 +164,9 @@
 
     .panel {
       margin-bottom: 14px;
-      border: 2px solid #7f8ba3;
+      border: 3px outset #ffffff;
       background: var(--white);
+      box-shadow: 2px 2px 0 #8b94a4;
     }
 
     .panel-title {
@@ -216,17 +235,26 @@
       margin: 0 0 10px;
       padding: 6px 8px;
       color: var(--navy);
-      border: 1px solid #8997b2;
+      border: 2px outset #ffffff;
       border-left: 7px solid #0758a8;
       background: #dfe7f5;
       font-family: "Courier New", monospace;
       font-size: 18px;
+      box-shadow: 2px 2px 0 #8997b2;
     }
 
     section h2::before {
       content: ">";
       margin-right: 7px;
       color: #cc0000;
+    }
+
+    #education {
+      margin-bottom: 16px;
+    }
+
+    #skills {
+      margin-bottom: 16px;
     }
 
     .intro {
@@ -238,7 +266,7 @@
     .education-entry {
       margin: 0 0 12px;
       padding: 10px 12px;
-      border: 1px solid #a8b3c7;
+      border: 2px inset #ffffff;
       background: #f7f9fe;
     }
 
@@ -293,6 +321,7 @@
       padding: 10px;
       border: 2px outset #ffffff;
       background: #f7f9fe;
+      box-shadow: 3px 3px 0 #9ca7ba;
     }
 
     .project-card h3 {
@@ -342,7 +371,7 @@
     footer {
       padding: 9px 12px;
       color: #222;
-      border-top: 2px solid #9aa5b7;
+      border-top: 3px ridge #ffffff;
       background: #cbd3e1;
       font-family: "Courier New", monospace;
       font-size: 11px;
@@ -482,6 +511,7 @@
             <div class="skill-box"><strong>Databases</strong><span>SQL · SQL Server Management Studio</span></div>
             <div class="skill-box"><strong>IDE / Editors</strong><span>IntelliJ IDEA · VS Code · Visual Studio</span></div>
             <div class="skill-box"><strong>Version Control</strong><span>Git · GitHub</span></div>
+            <div class="skill-box"><strong>Methodologies</strong><span>Scrum — Agile development method</span></div>
           </div>
         </section>
 
@@ -489,14 +519,14 @@
           <h2>Projects</h2>
           <div class="project-grid">
             <article class="project-card">
-              <h3>Source Code Repository</h3>
+              <h3>GitHub Profile</h3>
               <p>Explore my GitHub profile for applications, experiments, coursework, and ongoing development projects.</p>
               <a href="https://github.com/MikaSorensen" target="_blank" rel="noopener noreferrer">github.com/MikaSorensen &gt;&gt;</a>
             </article>
             <article class="project-card">
               <h3>More Projects</h3>
-              <p>Selected projects can be added here as this portfolio develops.</p>
-              <a href="https://github.com/MikaSorensen?tab=repositories" target="_blank" rel="noopener noreferrer">View repositories &gt;&gt;</a>
+              <p>A program that takes CSV data, formats and reads it, and displays the information for selected days.</p>
+              <a href="https://github.com/MikaSorensen/SolarCellProject" target="_blank" rel="noopener noreferrer">SolarCellProject &gt;&gt;</a>
             </article>
           </div>
         </section>
@@ -505,7 +535,7 @@
     </div>
 
     <footer>
-      © <span id="year"></span> Mika Sørensen · Built with HTML + CSS
+      © <span id="year"></span> Mika Sørensen
     </footer>
   </div>
 
