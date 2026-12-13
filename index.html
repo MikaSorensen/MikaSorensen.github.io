@@ -23,6 +23,32 @@
 
     html {
       scroll-behavior: smooth;
+      scrollbar-color: #9eacc2 #d8dfef;
+      scrollbar-width: auto;
+    }
+
+    ::-webkit-scrollbar {
+      width: 16px;
+      height: 16px;
+      background: #cbd3e1;
+    }
+
+    ::-webkit-scrollbar-track {
+      border: 1px solid #f7f9ff;
+      background:
+        repeating-linear-gradient(0deg, rgba(0, 0, 128, 0.06) 0 1px, transparent 1px 3px),
+        #cbd3e1;
+      box-shadow: inset 1px 1px 2px #8b94a4;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      min-height: 28px;
+      border: 3px outset #ffffff;
+      background: linear-gradient(#e8edf5, #aebbd0);
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(#f5f8fc, #bac8dc);
     }
 
     body {
@@ -50,7 +76,30 @@
       color: #cc0000;
     }
 
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #ffcc00;
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 100;
+      padding: 8px 12px;
+      border: 2px solid #111;
+      background: #ffff66;
+      color: #111;
+      font-weight: bold;
+    }
+
+    .skip-link:focus {
+      left: 8px;
+    }
+
     .page {
+      position: relative;
       width: min(960px, calc(100% - 24px));
       margin: 16px auto;
       border: 3px solid var(--white);
@@ -62,17 +111,57 @@
     .page::before {
       content: "Mika Sørensen :: Programmer Profile";
       display: block;
-      height: 18px;
-      padding: 2px 6px;
+      height: 21px;
+      padding: 3px 8px 3px 25px;
+      padding-right: 72px;
       color: white;
-      background: linear-gradient(90deg, #000080, #1084d0);
+      background:
+        linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08)),
+        linear-gradient(90deg, #000080, #1084d0);
       border-bottom: 2px solid #111;
       font-family: "MS Sans Serif", Tahoma, sans-serif;
       font-size: 11px;
       font-weight: bold;
     }
 
+    .window-icon {
+      position: absolute;
+      top: 7px;
+      left: 8px;
+      width: 11px;
+      height: 11px;
+      border: 1px outset #ffffff;
+      background: linear-gradient(135deg, #ffffff 0 24%, #31c9e8 25% 54%, #0758a8 55%);
+      box-shadow: 1px 1px 0 #111;
+      pointer-events: none;
+    }
+
+    .window-controls {
+      position: absolute;
+      top: 4px;
+      right: 7px;
+      display: flex;
+      gap: 2px;
+      pointer-events: none;
+    }
+
+    .window-controls span {
+      width: 14px;
+      height: 12px;
+      color: #111;
+      border: 1px outset #ffffff;
+      background: #c5cedd;
+      box-shadow: 1px 1px 0 #111;
+      font-family: Tahoma, sans-serif;
+      font-size: 9px;
+      font-weight: bold;
+      line-height: 10px;
+      text-align: center;
+    }
+
     .masthead {
+      position: relative;
+      overflow: hidden;
       min-height: 118px;
       display: flex;
       align-items: center;
@@ -84,6 +173,7 @@
         repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 255, 255, 0.08) 3px 4px),
         linear-gradient(135deg, #001f70 0%, #005bb5 55%, #16a8bd 100%);
       border-bottom: 3px solid var(--navy);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
       text-shadow: 2px 2px 0 #00184d;
     }
 
@@ -108,7 +198,9 @@
     nav {
       border-top: 1px solid #8fc4ff;
       border-bottom: 2px solid #000000;
-      background: linear-gradient(#f8fbff 0, #bfc8d8 100%);
+      background:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.18) 0 1px, transparent 1px 3px),
+        linear-gradient(#f8fbff 0, #bfc8d8 100%);
       padding: 5px;
     }
 
@@ -126,21 +218,46 @@
       padding: 7px 12px;
       color: #111;
       border: 3px outset #f5f7fb;
-      background: #d5dbe7;
+      background: linear-gradient(#f5f7fb 0%, #d5dbe7 55%, #c6cedb 100%);
       text-decoration: none;
       font-size: 14px;
       font-weight: bold;
       box-shadow: 1px 1px 0 #737b8a;
     }
 
+    nav a::before {
+      content: "";
+      display: inline-block;
+      width: 11px;
+      height: 10px;
+      margin-right: 7px;
+      border: 1px outset #ffffff;
+      background: linear-gradient(135deg, #f8fcff 0 24%, #45b0d3 25% 54%, #0758a8 55%);
+      box-shadow: 1px 1px 0 #737b8a;
+      vertical-align: -1px;
+    }
+
     nav a:visited {
       color: #111;
+    }
+
+    nav a[aria-expanded="true"] {
+      border-style: inset;
+      background: linear-gradient(#b8c5d8, #e1e7f0);
+      box-shadow: inset 1px 1px 2px #8b94a4;
     }
 
     nav a:hover {
       color: #111;
       border-style: inset;
+      background: linear-gradient(#c0c9d8, #e1e6ef);
+    }
+
+    nav a:active,
+    .link-button:active {
+      border-style: inset;
       background: #bec7d5;
+      box-shadow: inset 1px 1px 2px #8b94a4;
     }
 
     .layout {
@@ -159,14 +276,18 @@
     main {
       min-width: 0;
       padding: 14px 16px 20px;
-      background: #eef3fb;
+      background-color: #eef3fb;
+      background-image:
+        linear-gradient(rgba(0, 0, 128, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 128, 0.025) 1px, transparent 1px);
+      background-size: 12px 12px;
     }
 
     .panel {
       margin-bottom: 14px;
       border: 3px outset #ffffff;
       background: var(--white);
-      box-shadow: 2px 2px 0 #8b94a4;
+      box-shadow: 2px 2px 0 #8b94a4, inset 1px 1px 0 #ffffff;
     }
 
     .panel-title {
@@ -174,7 +295,9 @@
       padding: 5px 8px;
       color: var(--white);
       border: 1px solid #002d69;
-      background: linear-gradient(90deg, #0758a8, #45b0d3);
+      background:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.09) 0 1px, transparent 1px 3px),
+        linear-gradient(90deg, #0758a8, #45b0d3);
       font-family: "Courier New", monospace;
       font-size: 14px;
       letter-spacing: 1px;
@@ -183,6 +306,7 @@
     .panel-body {
       padding: 10px;
       font-size: 14px;
+      background: linear-gradient(180deg, #ffffff 0%, #fbfcff 100%);
     }
 
     .quick-facts {
@@ -204,27 +328,27 @@
       text-transform: uppercase;
     }
 
-    .github-button {
+    .link-button {
       display: block;
       margin-top: 8px;
       padding: 9px 6px;
       color: #111;
       border: 3px outset #ffffff;
-      background: #d8d8d8;
+      background: linear-gradient(#f4f4f4 0%, #d8d8d8 55%, #c9c9c9 100%);
       font-family: "Courier New", monospace;
       font-weight: bold;
       text-align: center;
       text-decoration: none;
     }
 
-    .github-button:visited {
+    .link-button:visited {
       color: #111;
     }
 
-    .github-button:hover {
+    .link-button:hover {
       color: #111;
       border-style: inset;
-      background: #bcbcbc;
+      background: linear-gradient(#bcbcbc, #e0e0e0);
     }
 
     section {
@@ -233,20 +357,55 @@
 
     section h2 {
       margin: 0 0 10px;
-      padding: 6px 8px;
+      padding: 0;
       color: var(--navy);
       border: 2px outset #ffffff;
-      border-left: 7px solid #0758a8;
-      background: #dfe7f5;
+      background:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.14) 0 1px, transparent 1px 4px),
+        linear-gradient(#f1f5fc, #d7e1f1);
       font-family: "Courier New", monospace;
       font-size: 18px;
       box-shadow: 2px 2px 0 #8997b2;
     }
 
-    section h2::before {
+    .section-toggle {
+      width: 100%;
+      margin: 0;
+      padding: 6px 8px;
+      border: 0;
+      border-left: 7px solid #0758a8;
+      color: var(--navy);
+      background: transparent;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .section-toggle::before {
       content: ">";
-      margin-right: 7px;
+      display: inline-block;
+      width: 1em;
+      margin-right: 0.65em;
       color: #cc0000;
+      line-height: 1;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .section-toggle[aria-expanded="true"]::before {
+      transform: rotate(90deg);
+    }
+
+    .section-toggle:hover {
+      background: linear-gradient(#ffffff, #e4ecf8);
+    }
+
+    .section-toggle:active {
+      background: linear-gradient(#d5dfef, #f3f6fb);
+    }
+
+    .section-content[hidden] {
+      display: none;
     }
 
     #education {
@@ -295,8 +454,12 @@
       min-height: 52px;
       padding: 8px;
       border: 2px inset #ffffff;
-      background: #dfe7f5;
+      background: linear-gradient(135deg, #e9eff9, #d6e0f0);
       text-align: center;
+    }
+
+    .skill-box:hover {
+      background: linear-gradient(135deg, #f3f7fd, #dce8f7);
     }
 
     .skill-box strong {
@@ -320,8 +483,18 @@
     .project-card {
       padding: 10px;
       border: 2px outset #ffffff;
-      background: #f7f9fe;
+      background: linear-gradient(135deg, #ffffff 0%, #f1f5fc 100%);
       box-shadow: 3px 3px 0 #9ca7ba;
+    }
+
+    .project-card:hover {
+      border-style: inset;
+      background: linear-gradient(135deg, #ffffff, #e5edf9);
+    }
+
+    .project-card:focus-within {
+      outline: 2px dotted #0758a8;
+      outline-offset: 2px;
     }
 
     .project-card h3 {
@@ -342,40 +515,34 @@
       font-weight: bold;
     }
 
-    .terminal {
-      margin: 0;
-      padding: 12px;
-      color: #85ff85;
-      border: 3px inset #8d99af;
-      background: #10151c;
-      font-family: "Courier New", monospace;
-      font-size: 13px;
-      line-height: 1.65;
-      overflow-wrap: anywhere;
-    }
-
-    .cursor {
-      display: inline-block;
-      width: 8px;
-      height: 13px;
-      margin-left: 3px;
-      vertical-align: -2px;
-      background: #85ff85;
-      animation: blink 1s steps(1) infinite;
-    }
-
-    @keyframes blink {
-      50% { opacity: 0; }
-    }
-
     footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
       padding: 9px 12px;
       color: #222;
       border-top: 3px ridge #ffffff;
       background: #cbd3e1;
       font-family: "Courier New", monospace;
       font-size: 11px;
-      text-align: center;
+    }
+
+    .footer-cell {
+      flex: 1;
+      padding: 4px 8px;
+      border: 1px inset #f7f9ff;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.22), transparent);
+    }
+
+    ::selection {
+      color: #ffffff;
+      background: #000080;
+    }
+
+    @media (max-width: 460px) {
+      footer {
+        flex-wrap: wrap;
+      }
     }
 
     @media (max-width: 700px) {
@@ -438,20 +605,31 @@
         grid-template-columns: 1fr;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="page">
+    <span class="window-icon" aria-hidden="true"></span>
+    <div class="window-controls" aria-hidden="true">
+      <span>_</span><span>□</span><span>×</span>
+    </div>
     <header class="masthead">
       <h1>Mika Sørensen <span>PROGRAMMER / COMPUTER SCIENCE</span></h1>
     </header>
 
     <nav aria-label="Main navigation">
       <ul>
-        <li><a href="#profile">Profile</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
+        <li><a href="#profile" aria-controls="profile-content" aria-expanded="false">Profile</a></li>
+        <li><a href="#education" aria-controls="education-content" aria-expanded="false">Education</a></li>
+        <li><a href="#skills" aria-controls="skills-content" aria-expanded="false">Skills</a></li>
+        <li><a href="#projects" aria-controls="projects-content" aria-expanded="false">Projects</a></li>
       </ul>
     </nav>
 
@@ -462,7 +640,6 @@
           <div class="panel-body">
             <ul class="quick-facts">
               <li><strong>Name</strong>Mika Sørensen</li>
-              <li><strong>Born</strong>11 September 2006</li>
               <li><strong>Field</strong>Computer Science</li>
               <li><strong>Location</strong>Denmark</li>
             </ul>
@@ -472,62 +649,86 @@
         <div class="panel">
           <h2 class="panel-title">LINKS</h2>
           <div class="panel-body">
-            <a class="github-button" href="https://github.com/MikaSorensen" target="_blank" rel="noopener noreferrer">
+            <a class="link-button" href="https://github.com/MikaSorensen" target="_blank" rel="noopener noreferrer">
               [ GitHub ]
+            </a>
+            <a class="link-button" href="mailto:mikasorensen8@gmail.com">
+              [ Email ]
             </a>
           </div>
         </div>
+
+        <div class="panel">
+          <h2 class="panel-title">CORE</h2>
+          <div class="panel-body">
+            <ul class="quick-facts">
+              <li><strong>Languages</strong>Java · C# · C++</li>
+              <li><strong>Data</strong>SQL · SSMS</li>
+              <li><strong>Web</strong>HTML · CSS · JavaScript</li>
+            </ul>
+          </div>
+        </div>
+
       </aside>
 
-      <main>
+      <main id="main-content">
         <section id="profile">
-          <h2>Profile</h2>
-          <p class="intro">
-            Programmer and computer science graduate with experience across systems,
-            desktop applications, web development, databases, and object-oriented languages.
-            Comfortable moving between IntelliJ IDEA, Visual Studio Code, and Visual Studio
-            to build practical, reliable software.
-          </p>
+          <h2><button class="section-toggle" type="button" aria-expanded="false" aria-controls="profile-content">Profile</button></h2>
+          <div class="section-content" id="profile-content" hidden>
+            <p class="intro">
+              Computer science graduate building practical desktop tools, web applications,
+              and software for real-world data. Experienced across systems development,
+              databases, and object-oriented languages, with knowledge of systems design
+              and the analysis and design of data systems. Focused on reliable,
+              understandable solutions.
+            </p>
+          </div>
         </section>
 
         <section id="education">
-          <h2>Education</h2>
-          <article class="education-entry">
-            <h3>AP Graduate in Computer Science</h3>
-            <p>Academy Profession degree in Computer Science.</p>
-          </article>
-          <article class="education-entry">
-            <h3>Higher Technical Highschool — Programming B</h3>
-            <p>Three-year technical upper-secondary education with a programming specialization.</p>
-          </article>
+          <h2><button class="section-toggle" type="button" aria-expanded="false" aria-controls="education-content">Education</button></h2>
+          <div class="section-content" id="education-content" hidden>
+            <article class="education-entry">
+              <h3>AP Graduate in Computer Science</h3>
+              <p>Academy Profession degree in Computer Science.</p>
+            </article>
+            <article class="education-entry">
+              <h3>Higher Technical Highschool — Programming B</h3>
+              <p>Three-year technical upper-secondary education with a programming specialization.</p>
+            </article>
+          </div>
         </section>
 
         <section id="skills">
-          <h2>Technical Skills</h2>
-          <div class="skills-grid">
-            <div class="skill-box"><strong>Languages</strong><span>Java · C# · C++ · C · JavaScript · Python</span></div>
-            <div class="skill-box"><strong>Web</strong><span>HTML · CSS · JavaScript</span></div>
-            <div class="skill-box"><strong>Runtime</strong><span>Node.js · Electron</span></div>
-            <div class="skill-box"><strong>Databases</strong><span>SQL · SQL Server Management Studio</span></div>
-            <div class="skill-box"><strong>IDE / Editors</strong><span>IntelliJ IDEA · VS Code · Visual Studio</span></div>
-            <div class="skill-box"><strong>Version Control</strong><span>Git · GitHub</span></div>
-            <div class="skill-box"><strong>Methodologies</strong><span>Scrum — Agile development method</span></div>
+          <h2><button class="section-toggle" type="button" aria-expanded="false" aria-controls="skills-content">Technical Skills</button></h2>
+          <div class="section-content" id="skills-content" hidden>
+            <div class="skills-grid">
+              <div class="skill-box"><strong>Languages</strong><span>Java · C# · C++ · C · JavaScript · Python</span></div>
+              <div class="skill-box"><strong>Web</strong><span>HTML · CSS · JavaScript</span></div>
+              <div class="skill-box"><strong>Runtime</strong><span>Node.js · Electron</span></div>
+              <div class="skill-box"><strong>Databases</strong><span>SQL · SQL Server Management Studio</span></div>
+              <div class="skill-box"><strong>IDE / Editors</strong><span>IntelliJ IDEA · VS Code · Visual Studio</span></div>
+              <div class="skill-box"><strong>Version Control</strong><span>Git · GitHub</span></div>
+              <div class="skill-box"><strong>Methodologies</strong><span>Scrum — Agile development method</span></div>
+            </div>
           </div>
         </section>
 
         <section id="projects">
-          <h2>Projects</h2>
-          <div class="project-grid">
-            <article class="project-card">
-              <h3>GitHub Profile</h3>
-              <p>Explore my GitHub profile for applications, experiments, coursework, and ongoing development projects.</p>
-              <a href="https://github.com/MikaSorensen" target="_blank" rel="noopener noreferrer">github.com/MikaSorensen &gt;&gt;</a>
-            </article>
-            <article class="project-card">
-              <h3>More Projects</h3>
-              <p>A program that takes CSV data, formats and reads it, and displays the information for selected days.</p>
-              <a href="https://github.com/MikaSorensen/SolarCellProject" target="_blank" rel="noopener noreferrer">SolarCellProject &gt;&gt;</a>
-            </article>
+          <h2><button class="section-toggle" type="button" aria-expanded="false" aria-controls="projects-content">Projects</button></h2>
+          <div class="section-content" id="projects-content" hidden>
+            <div class="project-grid">
+              <article class="project-card">
+                <h3>GitHub Profile</h3>
+                <p>Explore my GitHub profile for applications, experiments, coursework, and ongoing development projects.</p>
+                <a href="https://github.com/MikaSorensen" target="_blank" rel="noopener noreferrer">github.com/MikaSorensen &gt;&gt;</a>
+              </article>
+              <article class="project-card">
+                <h3>More Projects</h3>
+                <p>A program that takes CSV data, formats and reads it, and displays the information for selected days.</p>
+                <a href="https://github.com/MikaSorensen/SolarCellProject" target="_blank" rel="noopener noreferrer">SolarCellProject &gt;&gt;</a>
+              </article>
+            </div>
           </div>
         </section>
 
@@ -535,12 +736,42 @@
     </div>
 
     <footer>
-      © <span id="year"></span> Mika Sørensen
+      <span class="footer-cell">© <span id="year"></span> Mika Sørensen</span>
     </footer>
   </div>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    const setSectionExpanded = (section, expanded) => {
+      const toggle = section.querySelector(".section-toggle");
+      const content = document.getElementById(toggle.getAttribute("aria-controls"));
+      const navLink = document.querySelector(
+        'nav a[href="#' + section.id + '"]'
+      );
+
+      toggle.setAttribute("aria-expanded", String(expanded));
+      content.hidden = !expanded;
+      navLink.setAttribute("aria-expanded", String(expanded));
+    };
+
+    document.querySelectorAll(".section-toggle").forEach((toggle) => {
+      toggle.addEventListener("click", () => {
+        const section = toggle.closest("section");
+        const isExpanded = toggle.getAttribute("aria-expanded") === "true";
+
+        setSectionExpanded(section, !isExpanded);
+      });
+    });
+
+    document.querySelectorAll('nav a[href^="#"]').forEach((link) => {
+      link.addEventListener("click", () => {
+        const section = document.querySelector(link.getAttribute("href"));
+        const isExpanded = link.getAttribute("aria-expanded") === "true";
+
+        setSectionExpanded(section, !isExpanded);
+      });
+    });
   </script>
 </body>
 </html>
